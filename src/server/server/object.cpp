@@ -1,9 +1,8 @@
 #include "object.h"
 #include "tile.h"
 #include "abstractObjectService.h"
-#include "objectStateChangedEvent.h"
 
-Object::Object(std::string fileName, Tile* tile, AbstractObjectService* objectService) : fileName(fileName), tile(tile), id(-1), state(0) {
+Object::Object(std::string fileName, Tile* tile, AbstractObjectService* objectService) : fileName(fileName), tile(tile), id(-1), state(0), objectService(objectService) {
 	upToDate = false;
 	objectService->registerObject(this);
 }
@@ -58,5 +57,5 @@ int Object::getState() {
 void Object::setState(int state) {
 	this->state = state;
 	upToDate = false;
-	ObjectStateChangedEvent{ {this} }.emit();
+	objectService->notifyObjectChanged(this);
 }

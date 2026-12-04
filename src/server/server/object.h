@@ -19,6 +19,7 @@ protected:
 	std::string currentString;
 	bool upToDate = false;
 	int state;
+	AbstractObjectService* objectService;
 	virtual void updateRepresentation();
 public:
 	Object(std::string fileName, Tile* tile, AbstractObjectService* objectService);

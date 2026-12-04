@@ -4,7 +4,6 @@
 #include "abstractObjectService.h"
 #include "playerChunkChangeEvent.h"
 #include "loginEvent.h"
-#include "objectStateChangedEvent.h"
 
 class ObjectService : public AbstractObjectService, public Service {
 	virtual void statePlayerChunk(const PlayerChunkChangeEvent::Data& ev);
@@ -15,11 +14,11 @@ class ObjectService : public AbstractObjectService, public Service {
 
 	PlayerChunkChangeEvent::Observer positionChangeObserver;
 	LoginEvent::Observer loginObserver;
-	ObjectStateChangedEvent::Observer objectChangedObserver;
 public:
 	ObjectService(ServiceProvider* provider);
 	virtual void init() override;
 	virtual void interact(const std::shared_ptr<User>& user, VTile v, int objectState, const std::string& interaction, std::string objectName) override;
 	virtual void onGameTick() override;
 	virtual void registerObject(Object* object) override;
+	virtual void notifyObjectChanged(Object* object) override;
 };

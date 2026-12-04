@@ -6,10 +6,6 @@ ObjectService::ObjectService(ServiceProvider* provider) : Service(provider) {
 		statePlayerChunk(ev);
 	});
 
-	objectChangedObserver.set([&](const ObjectStateChangedEvent::Data& ev) {
-		VTile position = ev.object->getTile()->position;
-		changes[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(ev.object);
-	});
 }
 
 void ObjectService::init() {
@@ -88,4 +84,9 @@ void ObjectService::sendChunkState(const std::shared_ptr<User>& user, VChunk chu
 void ObjectService::registerObject(Object* object) {
 	VTile position = object->getTile()->position;
 	objects[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
+}
+
+void ObjectService::notifyObjectChanged(Object* object) {
+	VTile position = object->getTile()->position;
+	changes[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
 }
