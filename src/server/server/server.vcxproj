@@ -61,7 +61,6 @@
     <ClInclude Include="map.h" />
     <ClInclude Include="movingPredicate.h" />
     <ClInclude Include="object.h" />
-    <ClInclude Include="objectCreatedEvent.h" />
     <ClInclude Include="objectFactory.h" />
     <ClInclude Include="objectStateChangedEvent.h" />
     <ClInclude Include="odbc.h" />

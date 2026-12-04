@@ -17,20 +17,20 @@ enum {
 	entry(_Rocks, "rock")
 };
 
-std::unique_ptr<Object> ObjectFactory::create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService) {
-	std::unique_ptr<Object> obj = _create(std::move(filename), std::move(object), tile, userService, playerActionService);
+std::unique_ptr<Object> ObjectFactory::create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService) {
+	std::unique_ptr<Object> obj = _create(std::move(filename), std::move(object), tile, userService, playerActionService, objectService);
 	obj->build();
 	return obj;
 }
 
-std::unique_ptr<Object> ObjectFactory::_create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService) {
+std::unique_ptr<Object> ObjectFactory::_create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService) {
 	if (object.find("type") != object.getProperties().end()) {
 		auto type = string_crc32(object.get("type").asString());
 		switch (type) {
 			case _Trees:
-				return std::make_unique<Tree>(std::move(filename), std::move(object), tile, userService, playerActionService);
+				return std::make_unique<Tree>(std::move(filename), std::move(object), tile, userService, playerActionService, objectService);
 			case _Rocks:
-				return std::make_unique<Rock>(std::move(filename), std::move(object), tile, userService, playerActionService);
+				return std::make_unique<Rock>(std::move(filename), std::move(object), tile, userService, playerActionService, objectService);
 		}
 	}
 	unsigned exactType = string_crc32(filename);

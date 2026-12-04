@@ -4,10 +4,10 @@
 #include <vector>
 #include <string>
 #include "json.h"
-#include "objectCreatedEvent.h"
 
 class User;
 class Tile;
+class AbstractObjectService;
 
 class Object {
 protected:
@@ -21,7 +21,7 @@ protected:
 	int state;
 	virtual void updateRepresentation();
 public:
-	Object(std::string fileName, Tile* tile);
+	Object(std::string fileName, Tile* tile, AbstractObjectService* objectService);
 	/*unsigned getId();
 	void setId(unsigned id);*/
 	int getState();

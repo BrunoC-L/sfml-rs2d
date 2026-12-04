@@ -6,7 +6,7 @@ protected:
 	enum States { UP, DOWN };
 	virtual void tick(Interactor i) override;
 public:
-	Tree(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService) : Resource(std::move(fileName), std::move(json), tile, userService, playerActionService) {}
+	Tree(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService) : Resource(std::move(fileName), std::move(json), tile, userService, playerActionService, objectService) {}
 	virtual void build() override;
 	virtual void interact(const std::shared_ptr<User>& user, int objectState, const std::string& interaction) override;
 };
