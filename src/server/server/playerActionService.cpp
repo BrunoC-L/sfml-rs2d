@@ -3,7 +3,6 @@
 #include "costLogger.h"
 #include "session.h"
 #include "playerPositionChangeEvent.h"
-#include "playerChunkChangeEvent.h"
 #include "logger.h"
 
 PlayerActionService::PlayerActionService(ServiceProvider* provider) : Service(provider) {
@@ -29,7 +28,7 @@ void PlayerActionService::init() {
         VChunk chunk(int(ev.position.x / TILES_PER_CHUNK), int(ev.position.y / TILES_PER_CHUNK));
         usersByChunk[chunk.x][chunk.y].push_back(ev.user);
         PlayerPositionChangeEvent{ { ev.user, ev.position, ev.position, VTile() } }.emit();
-        PlayerChunkChangeEvent{ { ev.user, chunk, chunk, VChunk() } }.emit();
+        resourceService->notifyPlayerChunkChange(ev.user, chunk);
     });
 
     logoutObserver.set([&](const LogoutEvent::Data& ev) {
@@ -148,7 +147,7 @@ void PlayerActionService::checkForTileAndChunkChanges() {
                     oldPositions[user->index] = position;
                     if (newChunk != oldChunk) {
                         toUpdate.push_back({ &user, {oldChunk, newChunk} });
-                        PlayerChunkChangeEvent{ { user, newChunk, oldChunk, newChunk - oldChunk } }.emit();
+                        resourceService->notifyPlayerChunkChange(user, newChunk);
                     }
                 }
             }

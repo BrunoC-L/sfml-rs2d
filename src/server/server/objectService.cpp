@@ -2,10 +2,6 @@
 
 ObjectService::ObjectService(ServiceProvider* provider) : Service(provider) {
 	provider->set(OBJECTS, this);
-	positionChangeObserver.set([&](const PlayerChunkChangeEvent::Data& ev) {
-		statePlayerChunk(ev);
-	});
-
 }
 
 void ObjectService::init() {
@@ -50,12 +46,12 @@ void ObjectService::onGameTick() {
 				obj->onGameTick();
 }
 
-void ObjectService::statePlayerChunk(const PlayerChunkChangeEvent::Data& ev) {
+void ObjectService::notifyPlayerChunkChange(const std::shared_ptr<User>& user, VChunk newChunk) {
 	for (int dx = -CHUNK_RADIUS; dx <= CHUNK_RADIUS; ++dx)
 		for (int dy = -CHUNK_RADIUS; dy <= CHUNK_RADIUS; ++dy) {
-			int dcx = ev.newChunk.x + dx, dcy = ev.newChunk.y + dy;
+			int dcx = newChunk.x + dx, dcy = newChunk.y + dy;
 			if (dcx > 0 && dcx < 29 && dcy > 0 && dcy < 25)
-				sendChunkState(ev.user, VChunk(dcx, dcy));
+				sendChunkState(user, VChunk(dcx, dcy));
 		}
 }
 

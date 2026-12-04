@@ -10,4 +10,5 @@ public:
 	virtual void onGameTick() = 0;
 	virtual void registerObject(Object* object) = 0;
 	virtual void notifyObjectChanged(Object* object) = 0;
+	virtual void notifyPlayerChunkChange(const std::shared_ptr<User>& user, VChunk newChunk) = 0;
 };
