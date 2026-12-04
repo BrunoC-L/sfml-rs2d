@@ -11,6 +11,7 @@
 class AbstractUserService;
 class AbstractPlayerActionService;
 class AbstractObjectService;
+class AbstractTaskScheduler;
 
 class Chunk {
 private:
@@ -24,8 +25,9 @@ private:
 	AbstractUserService* userService;
 	AbstractPlayerActionService* playerActionService;
 	AbstractObjectService* objectService;
+	AbstractTaskScheduler* scheduler;
 public:
-	Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService);
+	Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService, AbstractTaskScheduler* scheduler);
 	~Chunk();
 	Tile* tiles[int(TILES_PER_CHUNK)][int(TILES_PER_CHUNK)];
 };

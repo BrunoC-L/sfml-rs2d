@@ -52,7 +52,7 @@ void Rock::tick(Interactor i) {
 			return;
 		if (rollPercent(30)) {
 			setState(1);
-			ScheduleTaskEvent{ { randint(4, 6), [&]() { setState(0); } } }.emit();
+			scheduler->callInTicks(randint(4, 6), [&]() { setState(0); });
 		}
 	}
 	else {

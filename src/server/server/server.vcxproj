@@ -74,7 +74,6 @@
     <ClInclude Include="requestEvent.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="objectService.h" />
-    <ClInclude Include="scheduleTaskEvent.h" />
     <ClInclude Include="serverServiceProvider.h" />
     <ClInclude Include="services.h" />
     <ClInclude Include="SFMLSocketServer.h" />

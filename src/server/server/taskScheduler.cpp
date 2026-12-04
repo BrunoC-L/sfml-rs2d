@@ -1,9 +1,6 @@
 #include "taskScheduler.h"
 
 TaskScheduler::TaskScheduler(ServiceProvider* provider) : Service(provider), AbstractTaskScheduler(provider) {
-	scheduleObserver.set([&](const ScheduleTaskEvent::Data& ev) {
-		callInTicks(ev.nTicks, ev.task);
-	});
 }
 
 void TaskScheduler::onGameTick() {
