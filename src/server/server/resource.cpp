@@ -1,13 +1,13 @@
 #include "resource.h"
 
-Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService) : Object(fileName, tile), json(json), userService(userService) { }
+Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService) : Object(fileName, tile), json(json), userService(userService), playerActionService(playerActionService) { }
 
 void Resource::collect(const std::shared_ptr<User>& user) {
 	if (state != 0)
 		return;
-	GoToObjectRequestEvent{ { user, this, [user, this]() {
+	playerActionService->goToObject(user, this, [user, this]() {
 		interactors.push_back({ user, 0 });
-	} } }.emit();
+	});
 	SubscribeToInteractionInterruptionEvent{ { user, [&]() {
 		/*auto it = std::find(interactors.begin(), interactors.end(), [&](const Interactor& i) { return i.user == user; });
 		if (it != interactors.end())

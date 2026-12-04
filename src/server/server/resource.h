@@ -1,7 +1,7 @@
 #pragma once
 #include "object.h"
-#include "goToObjectRequestEvent.h"
 #include "subscribeToInteractionInterruption.h"
+#include "abstractPlayerActionService.h"
 #include "tile.h"
 #include "movingPredicate.h"
 #include "random.h"
@@ -27,6 +27,7 @@ struct Interactor {
 class Resource : public Object {
 protected:
 	AbstractUserService* userService;
+	AbstractPlayerActionService* playerActionService;
 	virtual void collect(const std::shared_ptr<User>& user);
 	virtual void examine(const std::shared_ptr<User>& user);
 	virtual bool requirementsMet(const std::shared_ptr<User>& user);
@@ -38,7 +39,7 @@ protected:
 	JSON json;
 	virtual void updateRepresentation() override;
 public:
-	Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService);
+	Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService);
 	virtual const std::vector<VTile>& getInteractibleTiles() override;
 	virtual VTile size() override;
 	virtual const std::vector<std::string>& getInteractions() override;

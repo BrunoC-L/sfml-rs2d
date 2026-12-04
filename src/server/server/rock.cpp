@@ -36,9 +36,9 @@ void Rock::interact(const std::shared_ptr<User>& user, int objectState, const st
 }
 
 void Rock::prospect(const std::shared_ptr<User>& user) {
-	GoToObjectRequestEvent({ user, this, [user, this]() {
+	playerActionService->goToObject(user, this, [user, this]() {
 		interactors.push_back({ user, 1 });
-	} }).emit();
+	});
 	SubscribeToInteractionInterruptionEvent({ user, [&]() {
 		auto it = std::find_if(interactors.begin(), interactors.end(), [&](const Interactor& i) { return i.user == user; });
 		if (it != interactors.end())

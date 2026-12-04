@@ -9,6 +9,7 @@
 #include "constants.h"
 
 class AbstractUserService;
+class AbstractPlayerActionService;
 
 class Chunk {
 private:
@@ -20,8 +21,9 @@ private:
 	bool deleted = false;
 	ObjectFactory& objectFactory;
 	AbstractUserService* userService;
+	AbstractPlayerActionService* playerActionService;
 public:
-	Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService);
+	Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService, AbstractPlayerActionService* playerActionService);
 	~Chunk();
 	Tile* tiles[int(TILES_PER_CHUNK)][int(TILES_PER_CHUNK)];
 };

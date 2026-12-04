@@ -242,9 +242,6 @@
     <ClInclude Include="requestEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>
-    <ClInclude Include="goToObjectRequestEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
     <ClInclude Include="playerPositionChangeEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>

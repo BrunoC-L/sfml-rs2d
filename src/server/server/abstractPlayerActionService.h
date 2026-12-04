@@ -1,9 +1,13 @@
 #pragma once
 #include "abstractService.h"
 #include "packets.h"
+#include <functional>
+
+class Object;
 
 class AbstractPlayerActionService : public AbstractService {
 public:
 	virtual VTile getPlayerPosition(const std::shared_ptr<User>& user) = 0;
 	virtual void onGameTick() = 0;
+	virtual void goToObject(std::shared_ptr<User> user, Object* object, std::function<void()> callback) = 0;
 };

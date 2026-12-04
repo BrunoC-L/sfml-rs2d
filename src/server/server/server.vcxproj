@@ -53,7 +53,6 @@
     <ClInclude Include="chunk.h" />
     <ClInclude Include="costLogger.h" />
     <ClInclude Include="db.h" />
-<ClInclude Include="goToObjectRequestEvent.h" />
     <ClInclude Include="inMemoryDB.h" />
     <ClInclude Include="rock.h" />
     <ClInclude Include="JSONSFMLSocketServer.h" />

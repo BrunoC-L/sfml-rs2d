@@ -42,11 +42,6 @@ void PlayerActionService::init() {
             chunk.erase(it);
     });
 
-    goToObjectObserver.set([&](const GoToObjectRequestEvent::Data& ev) {
-        walk(ev.user, ev.object->getInteractibleTiles());
-        movementCompleteCallbacks[ev.user->index] = ev.callback;
-    });
-
     interruptionSubscriptionObserver.set([&](const SubscribeToInteractionInterruptionEvent::Data& ev) {
         interactionInterruptionCallbacks[ev.user->index] = ev.callback;
     });
@@ -170,4 +165,9 @@ void PlayerActionService::checkForTileAndChunkChanges() {
         chunk.erase(std::find(chunk.begin(), chunk.end(), user));
         usersByChunk[newChunk.x][newChunk.y].push_back(user);
     }
+}
+
+void PlayerActionService::goToObject(std::shared_ptr<User> user, Object* object, std::function<void()> callback) {
+    walk(user, object->getInteractibleTiles());
+    movementCompleteCallbacks[user->index] = callback;
 }

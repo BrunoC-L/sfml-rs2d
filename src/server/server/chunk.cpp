@@ -2,7 +2,7 @@
 #include "json.h"
 #include "session.h"
 
-Chunk::Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService) : chunkpos(pos), objectFactory(objectFactory), userService(userService) {
+Chunk::Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService, AbstractPlayerActionService* playerActionService) : chunkpos(pos), objectFactory(objectFactory), userService(userService), playerActionService(playerActionService) {
     loadWalls();
 	loadObjects();
 }
@@ -86,7 +86,7 @@ void Chunk::loadObjects() {
 			std::istreambuf_iterator<char> inputIt(objectFile), emptyInputIt;
 			std::back_insert_iterator<std::string> stringInsert(fileJSONString);
 			copy(inputIt, emptyInputIt, stringInsert);
-			tiles[tx][ty]->addObject(objectFactory.create(objectFileName, fileJSONString, tiles[tx][ty], userService));
+			tiles[tx][ty]->addObject(objectFactory.create(objectFileName, fileJSONString, tiles[tx][ty], userService, playerActionService));
 		}
 	}
 	file.close();
