@@ -4,7 +4,6 @@
 #include <unordered_map>
 #include "logoutEvent.h"
 #include "constants.h"
-#include "gameMessageEvent.h"
 #include <map>
 #include <mutex>
 #include <atomic>
@@ -18,10 +17,10 @@ protected:
 	std::vector<int> availableIndices;
 	std::vector<std::shared_ptr<User>> iteratableUsers;
 	virtual void logout(const std::shared_ptr<User>& user);
-	GameMessageEvent::Observer gameMessageObserver;
 public:
 	UserService(ServiceProvider* provider);
 	virtual void init() override;
 	virtual const std::shared_ptr<User>& getUserByIndex(int index) override;
 	virtual const std::vector<std::shared_ptr<User>>& getAllUsers() override;
+	virtual void sendGameMessage(const std::shared_ptr<User>& user, const std::string& message) override;
 };

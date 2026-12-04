@@ -1,5 +1,4 @@
 #include "rock.h"
-#include "gameMessageEvent.h"
 
 void Rock::build() {
 	states.reserve(2);
@@ -57,7 +56,7 @@ void Rock::tick(Interactor i) {
 		}
 	}
 	else {
-		GameMessageEvent{ { i.user, prospects[state] } }.emit();
+		userService->sendGameMessage(i.user, prospects[state]);
 		auto it = std::find_if(interactors.begin(), interactors.end(), [&](const Interactor& j) { return i.user == j.user; });
 		if (it != interactors.end())
 			interactors.erase(it);

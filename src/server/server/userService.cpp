@@ -5,11 +5,6 @@
 
 UserService::UserService(ServiceProvider* provider) : Service(provider) {
 	provider->set(USER, this);
-    gameMessageObserver.set([&](const GameMessageEvent::Data& ev) {
-        JSON data;
-        data["message"] = ev.message;
-        server->send(ev.user, "chat", data);
-    });
 }
 
 static std::string randomString64() {
@@ -150,4 +145,10 @@ const std::shared_ptr<User>& UserService::getUserByIndex(int index) {
 
 const std::vector<std::shared_ptr<User>>& UserService::getAllUsers() {
     return iteratableUsers;
+}
+
+void UserService::sendGameMessage(const std::shared_ptr<User>& user, const std::string& message) {
+    JSON data;
+    data["message"] = message;
+    server->send(user, "chat", data);
 }

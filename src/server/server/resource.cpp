@@ -1,7 +1,6 @@
 #include "resource.h"
-#include "gameMessageEvent.h"
 
-Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile) : Object(fileName, tile), json(json) { }
+Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService) : Object(fileName, tile), json(json), userService(userService) { }
 
 void Resource::collect(const std::shared_ptr<User>& user) {
 	if (state != 0)
@@ -23,7 +22,7 @@ void Resource::updateRepresentation() {
 
 void Resource::examine(const std::shared_ptr<User>& user) {
 	auto& object = states[state];
-	GameMessageEvent(GameMessageEventData{ user, object.examine }).emit();
+	userService->sendGameMessage(user, object.examine);
 }
 
 bool Resource::requirementsMet(const std::shared_ptr<User>& user) {

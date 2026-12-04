@@ -7,6 +7,7 @@
 #include "random.h"
 #include "scheduleTaskEvent.h"
 #include "json.h"
+#include "abstractUserService.h"
 
 struct ObjectState {
 	std::string name;
@@ -25,6 +26,7 @@ struct Interactor {
 
 class Resource : public Object {
 protected:
+	AbstractUserService* userService;
 	virtual void collect(const std::shared_ptr<User>& user);
 	virtual void examine(const std::shared_ptr<User>& user);
 	virtual bool requirementsMet(const std::shared_ptr<User>& user);
@@ -36,7 +38,7 @@ protected:
 	JSON json;
 	virtual void updateRepresentation() override;
 public:
-	Resource(std::string&& fileName, JSON&& json, Tile* tile);
+	Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService);
 	virtual const std::vector<VTile>& getInteractibleTiles() override;
 	virtual VTile size() override;
 	virtual const std::vector<std::string>& getInteractions() override;

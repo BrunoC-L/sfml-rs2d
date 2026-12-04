@@ -17,20 +17,20 @@ enum {
 	entry(_Rocks, "rock")
 };
 
-std::unique_ptr<Object> ObjectFactory::create(std::string filename, JSON object, Tile* tile) {
-	std::unique_ptr<Object> obj = _create(std::move(filename), std::move(object), tile);
+std::unique_ptr<Object> ObjectFactory::create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService) {
+	std::unique_ptr<Object> obj = _create(std::move(filename), std::move(object), tile, userService);
 	obj->build();
 	return obj;
 }
 
-std::unique_ptr<Object> ObjectFactory::_create(std::string filename, JSON object, Tile* tile) {
+std::unique_ptr<Object> ObjectFactory::_create(std::string filename, JSON object, Tile* tile, AbstractUserService* userService) {
 	if (object.find("type") != object.getProperties().end()) {
 		auto type = string_crc32(object.get("type").asString());
 		switch (type) {
 			case _Trees:
-				return std::make_unique<Tree>(std::move(filename), std::move(object), tile);
+				return std::make_unique<Tree>(std::move(filename), std::move(object), tile, userService);
 			case _Rocks:
-				return std::make_unique<Rock>(std::move(filename), std::move(object), tile);
+				return std::make_unique<Rock>(std::move(filename), std::move(object), tile, userService);
 		}
 	}
 	unsigned exactType = string_crc32(filename);

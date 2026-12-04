@@ -8,6 +8,8 @@
 #include "objectFactory.h"
 #include "constants.h"
 
+class AbstractUserService;
+
 class Chunk {
 private:
 	std::string getFileName(const std::string& type) const;
@@ -17,8 +19,9 @@ private:
 	VChunk chunkpos;
 	bool deleted = false;
 	ObjectFactory& objectFactory;
+	AbstractUserService* userService;
 public:
-	Chunk(const VChunk& pos, ObjectFactory& objectFactory);
+	Chunk(const VChunk& pos, ObjectFactory& objectFactory, AbstractUserService* userService);
 	~Chunk();
 	Tile* tiles[int(TILES_PER_CHUNK)][int(TILES_PER_CHUNK)];
 };
