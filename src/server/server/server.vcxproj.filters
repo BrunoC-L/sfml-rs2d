@@ -218,9 +218,6 @@
     <ClInclude Include="loginEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>
-    <ClInclude Include="tickEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
     <ClInclude Include="logoutEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>

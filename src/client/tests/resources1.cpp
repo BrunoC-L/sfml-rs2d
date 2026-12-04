@@ -8,6 +8,7 @@
 #include "random.h"
 #include "globalWindow.h"
 #include "mapUpdatedChunksEvent.h"
+#include <chrono>
 
 TEST(clicking_on_resources_received_from_server_sends_correct_interaction_current, TestName) {
 	globalWindow->setActive(false);
@@ -104,8 +105,8 @@ TEST(clicking_on_resources_received_from_server_sends_correct_interaction_curren
 				if (!receivedMapUpdateEvent)
 					testFailed = true;
 				else {
-					EVENT(MouseRightClickEvent, AbstractMeasures::startingInnerScreenSize() / 2).emit();
-					EVENT(MouseLeftClickEvent, AbstractMeasures::startingInnerScreenSize() / 2 + VPixel(25, 25)).emit();
+					MouseRightClickEvent({ AbstractMeasures::startingInnerScreenSize() / 2 }).emit();
+					MouseLeftClickEvent({ AbstractMeasures::startingInnerScreenSize() / 2 + VPixel(25, 25) }).emit();
 				}
 				break;
 			case 2: // when client sends interact
@@ -119,11 +120,11 @@ TEST(clicking_on_resources_received_from_server_sends_correct_interaction_curren
 	};
 
 	for (const auto key : "username")
-		EVENT(LetterKeyPressedEvent, key, false).emit();
-	EVENT(EnterKeyPressedEvent).emit();
+		LetterKeyPressedEvent({ key, false }).emit();
+	EnterKeyPressedEvent({}).emit();
 	for (const auto key : "password")
-		EVENT(LetterKeyPressedEvent, key, false).emit();
-	EVENT(EnterKeyPressedEvent).emit();
+		LetterKeyPressedEvent({ key, false }).emit();
+	EnterKeyPressedEvent({}).emit();
 	for (int i = 0; i < 5000 && !testWorked && !testFailed; ++i) {
 		using namespace std::chrono_literals;
 		std::this_thread::sleep_for(1ms);

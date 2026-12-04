@@ -5,7 +5,6 @@
 #include "units.h"
 #include "loginEvent.h"
 #include "logoutEvent.h"
-#include "tickEvent.h"
 #include "constants.h"
 #include "playerMoveEvent.h"
 #include "goToObjectRequestEvent.h"
@@ -26,14 +25,12 @@ class PlayerActionService : public AbstractPlayerActionService, public Service {
 
 	LoginEvent::Observer loginObserver;
 	LogoutEvent::Observer logoutObserver;
-	TickEvent::Observer tickObserver;
 	GoToObjectRequestEvent::Observer goToObjectObserver;
 	SubscribeToInteractionInterruptionEvent::Observer interruptionSubscriptionObserver;
 
 	void updatePlayerPositions();
 	void sendPlayerPositions();
 	void sendGameTick();
-	void onGameTick();
 	void checkForTileAndChunkChanges();
 	void walk(std::shared_ptr<User> user, std::vector<VTile> destination);
 	void walk(std::shared_ptr<User> user, WalkPacket& packet);
@@ -41,4 +38,5 @@ public:
 	PlayerActionService(ServiceProvider* provider);
 	virtual void init() override;
 	virtual VTile getPlayerPosition(const std::shared_ptr<User>& user) override;
+	virtual void onGameTick() override;
 };

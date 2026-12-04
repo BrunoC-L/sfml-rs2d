@@ -1,7 +1,7 @@
 #include "tile.h"
 #include "clamp.h"
 
-Tile::Tile(int x, int y, int borders) : position(x, y), borders(borders) {
+Tile::Tile(int x, int y, int borders) : position(x, y), borders(borders), objects{} {
 	//if (gameObjects.size())
 	//	for (auto gameObject : gameObjects)
 	//		for (auto groundObject : gameObject->groundObjects)
@@ -12,7 +12,7 @@ Tile::Tile(int x, int y, int borders) : position(x, y), borders(borders) {
 	walkable = borders != 0b1111;
 }
 
-bool Tile::canMoveFrom(Tile from) {
+bool Tile::canMoveFrom(const Tile& from) {
 	VTile delta = from.position - position;
 	return canMove(delta, borders, from.borders);
 }
@@ -34,14 +34,14 @@ bool Tile::canMove(VTile delta, int bordersTo, int bordersFrom) {
 	}
 }
 
-void Tile::addObject(std::shared_ptr<Object> object) {
-	objects.emplace_back(object);
+void Tile::addObject(std::unique_ptr<Object> object) {
+	objects.push_back(std::move(object));
 	//objects.back()->setId(objects.size() - 1);
 }
 
-const std::shared_ptr<Object>* Tile::getObject(std::string name) {
+const std::unique_ptr<Object>& Tile::getObject(const std::string& name) {
 	for (int index = 0; index < objects.size(); ++index)
 		if (objects[index]->getName() == name)
-			return &objects[index];
-	return nullptr;
+			return objects[index];
+	throw std::runtime_error("Object not found");
 }

@@ -6,16 +6,14 @@ Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile) : Object(fil
 void Resource::collect(const std::shared_ptr<User>& user) {
 	if (state != 0)
 		return;
-	EVENT(GoToObjectRequestEvent, user, this, [user, this]() {
+	GoToObjectRequestEvent{ { user, this, [user, this]() {
 		interactors.push_back({ user, 0 });
-		if (!tickObserver.isSet())
-			tickObserver.set([&](const TickEvent::Data& ev) { tick(); });
-	}).emit();
-	EVENT(SubscribeToInteractionInterruptionEvent, user, [&]() {
+	} } }.emit();
+	SubscribeToInteractionInterruptionEvent{ { user, [&]() {
 		/*auto it = std::find(interactors.begin(), interactors.end(), [&](const Interactor& i) { return i.user == user; });
 		if (it != interactors.end())
 			interactors.erase(it);*/
-	}).emit();
+	} } }.emit();
 }
 
 void Resource::updateRepresentation() {
@@ -68,9 +66,7 @@ void Resource::setState(int state) {
 	Object::setState(state);
 }
 
-void Resource::tick() {
-	if (!interactors.size())
-		tickObserver.unset();
+void Resource::onGameTick() {
 	for (auto& i : interactors)
 		tick(i);
 }

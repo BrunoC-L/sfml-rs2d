@@ -1,6 +1,5 @@
 #pragma once
 #include "object.h"
-#include "tickEvent.h"
 #include "goToObjectRequestEvent.h"
 #include "subscribeToInteractionInterruption.h"
 #include "tile.h"
@@ -32,8 +31,7 @@ protected:
 	virtual void giveExperience(const std::shared_ptr<User>& user);
 	std::vector<ObjectState> states;
 	std::vector<Interactor> interactors;
-	TickEvent::Observer tickObserver;
-	void tick();
+	virtual void onGameTick() override;
 	virtual void tick(Interactor) = 0;
 	JSON json;
 	virtual void updateRepresentation() override;

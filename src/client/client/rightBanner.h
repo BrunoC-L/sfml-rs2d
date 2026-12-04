@@ -107,7 +107,7 @@ public:
             vpxFromMiddleOfMinimap = rotatedDelta;
 
             VTile position = player->getPosition() + vpxFromMiddleOfMinimap / PIXELS_PER_TILE_ON_MAP;
-            EVENT(WalkClickEvent, position).emit();
+            WalkClickEvent({ position }).emit();
         }
     }
 

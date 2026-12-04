@@ -16,7 +16,7 @@ public:
 			for (const auto& n : nextTo)
 				b.push_back(n);
 		}
-		for (auto t : b)
+		for (const auto& t : b)
 			if (a == t)
 				return {};
 		auto path = _pathfind(a, b, map);
@@ -39,7 +39,7 @@ private:
 
 		while (queue.size() && step < 10000) {
 			current = queue[step++];
-			for (auto target : b) {
+			for (const auto& target : b) {
 				auto distance = MovingPredicate::distance(current, target);
 				if (distance < bestDistance) {
 					bestDistance = distance;
@@ -59,7 +59,7 @@ private:
 				current + VTile( 1, -1),
 				current + VTile(-1, -1),
 			};
-			for (auto next : nexts) {
+			for (const auto& next : nexts) {
 				if (seen.count(next) || !MovingPredicate::canMoveFromTo(current, next, map))
 					continue;
 				seen.insert(next);

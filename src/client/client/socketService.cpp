@@ -28,7 +28,7 @@ void Socket::onMessage(const std::string& message) {
 }
 
 void Socket::onDisconnect() {
-    EVENT(LogoutEvent).emit();
+    LogoutEvent({}).emit();
 }
 
 void Socket::init() {
@@ -36,7 +36,7 @@ void Socket::init() {
 
     on("login",
         [&](const std::shared_ptr<const JSON>& data) {
-            EVENT(LoginEvent, *data).emit();
+            LoginEvent({ *data }).emit();
         }
     );
 

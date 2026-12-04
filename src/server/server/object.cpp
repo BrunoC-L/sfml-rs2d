@@ -4,7 +4,7 @@
 
 Object::Object(std::string fileName, Tile* tile) : fileName(fileName), tile(tile), id(-1), state(0) {
 	upToDate = false;
-	EVENT(ObjectCreatedEvent, this).emit();
+	ObjectCreatedEvent{ { this } }.emit();
 }
 
 const JSON& Object::asJSON() {
@@ -57,5 +57,5 @@ int Object::getState() {
 void Object::setState(int state) {
 	this->state = state;
 	upToDate = false;
-	EVENT(ObjectStateChangedEvent, this).emit();
+	ObjectStateChangedEvent{ {this} }.emit();
 }

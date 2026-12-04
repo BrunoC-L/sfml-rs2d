@@ -32,6 +32,6 @@ void Tree::interact(const std::shared_ptr<User>& user, int objectState, const st
 void Tree::tick(Interactor i) {
 	if (state == States::UP && rollPercent(30)) { // 30% chance to cut the tree
 		setState(States::DOWN);
-		EVENT(ScheduleTaskEvent, randint(4, 6), [&]() { setState(0); }).emit();
+		ScheduleTaskEvent{ { randint(4, 6), [&]() { setState(0); } } }.emit();
 	}
 }

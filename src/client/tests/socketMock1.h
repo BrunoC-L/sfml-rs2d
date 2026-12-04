@@ -11,7 +11,7 @@ public:
 	virtual void init() override {
 		on("login",
 			[&](std::shared_ptr<const JSON> data) {
-				EVENT(LoginEvent, *data).emit();
+				LoginEvent({ *data }).emit();
 			}
 		);
 	}

@@ -246,42 +246,42 @@ void SFRenderWindow::clear() {
 
 void SFRenderWindow::display() {
 	window.display();
-	EVENT(FrameEvent).emit();
+	FrameEvent({}).emit();
 }
 
 void SFRenderWindow::events() {
 	sf::Event event;
 	while (window.pollEvent(event))
 		if (event.type == sf::Event::Closed) {
-			EVENT(CloseEvent).emit();
+			CloseEvent({}).emit();
 		}
 		else if (event.type == sf::Event::KeyPressed)
 			switch (event.text.unicode) {
 				case 71:
-					EVENT(LeftArrowKeyPressedEvent).emit();
+					LeftArrowKeyPressedEvent({}).emit();
 					break;
 				case 72:
-					EVENT(RightArrowKeyPressedEvent).emit();
+					RightArrowKeyPressedEvent({}).emit();
 					break;
 				case 58:
-					EVENT(EnterKeyPressedEvent).emit();
+					EnterKeyPressedEvent({}).emit();
 					break;
 				case 59:
-					EVENT(BackspaceKeyPressedEvent).emit();
+					BackspaceKeyPressedEvent({}).emit();
 					break;
 				case 60:
-					EVENT(TabKeyPressedEvent).emit();
+					TabKeyPressedEvent({}).emit();
 					break;
 				default:
 					int code = event.text.unicode;
 					bool isLetter = code < 26;
 					if (isLetter) {
-						EVENT(LetterKeyPressedEvent, char(97 + code), false).emit();
+						LetterKeyPressedEvent({ char(97 + code), false }).emit();
 						break;
 					}
 					bool isNumber = code < 36;
 					if (isNumber) {
-						EVENT(LetterKeyPressedEvent, char(22 + code), false).emit();
+						LetterKeyPressedEvent({ char(22 + code), false }).emit();
 						break;
 					}
 			}
@@ -289,22 +289,22 @@ void SFRenderWindow::events() {
 			switch (event.mouseButton.button) {
 			default:
 			case Left:
-				EVENT(MouseLeftClickEvent, VPixel(event.mouseButton.x, event.mouseButton.y)).emit();
+				MouseLeftClickEvent({ VPixel(event.mouseButton.x, event.mouseButton.y) }).emit();
 				break;
 			case Right:
-				EVENT(MouseRightClickEvent, VPixel(event.mouseButton.x, event.mouseButton.y)).emit();
+				MouseRightClickEvent({ VPixel(event.mouseButton.x, event.mouseButton.y) }).emit();
 				break;
 			case Middle:
-				EVENT(MouseMiddleClickEvent, VPixel(event.mouseButton.x, event.mouseButton.y)).emit();
+				MouseMiddleClickEvent({ VPixel(event.mouseButton.x, event.mouseButton.y) }).emit();
 				break;
 			}
 		}
 		else if (event.type == sf::Event::Resized)
-			EVENT(ResizeEvent).emit();
+			ResizeEvent({}).emit();
 		else if (event.type == sf::Event::MouseWheelMoved)
-			EVENT(MouseWheelEvent, VPixel(event.mouseWheel.x, event.mouseWheel.y), event.mouseWheel.delta).emit();
+			MouseWheelEvent({ VPixel(event.mouseWheel.x, event.mouseWheel.y), event.mouseWheel.delta }).emit();
 		else if (event.type == sf::Event::MouseMoved)
-			EVENT(MouseMoveEvent, VPixel(event.mouseMove.x, event.mouseMove.y)).emit();
+			MouseMoveEvent({ VPixel(event.mouseMove.x, event.mouseMove.y) }).emit();
 }
 
 void SFRenderWindow::draw() {

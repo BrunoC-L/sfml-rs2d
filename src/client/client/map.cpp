@@ -41,7 +41,7 @@ void Map::load() {
 	for (int i = 0; i < diameter; ++i)
 		for (int j = 0; j < diameter; ++j)
 			loaded[i][j] = std::make_shared<Chunk>(centerChunk + VChunk(i, j) - VChunk(CHUNK_RADIUS, CHUNK_RADIUS), &objectTileset, gameData);
-	EVENT(MapUpdatedChunksEvent).emit();
+	MapUpdatedChunksEvent({}).emit();
 }
 
 void Map::update() {
@@ -66,7 +66,7 @@ void Map::updateChunks(const VChunk& difference, const VChunk& tempCenter) {
 	std::swap(loaded, newChunks);
 	gameData->clearObjectsCache();
 	centerChunk = tempCenter;
-	EVENT(MapUpdatedChunksEvent).emit();
+	MapUpdatedChunksEvent({}).emit();
 }
 
 void Map::doUpdates() {

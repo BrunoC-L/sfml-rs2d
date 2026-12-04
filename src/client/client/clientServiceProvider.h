@@ -3,7 +3,7 @@
 #include "service.h"
 
 class ClientServiceProvider : public ServiceProvider {
-	AbstractService* services[SERVICES::SERVICES_SIZE];
+	AbstractService* services[SERVICES::SERVICES_SIZE] = {};
 public:
 	virtual void set(int serviceIndex, AbstractService* service) override {
 		services[serviceIndex] = service;

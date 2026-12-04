@@ -37,4 +37,6 @@ public:
 	virtual const std::vector<std::string>& getInteractions() = 0;
 	virtual void interact(const std::shared_ptr<User>& user, int objectState, const std::string& interaction) = 0;
 	virtual const std::vector<VTile>& getInteractibleTiles() = 0;
+
+	virtual void onGameTick() = 0;
 };

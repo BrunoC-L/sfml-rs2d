@@ -12,7 +12,7 @@ UserService::UserService(ServiceProvider* provider) : Service(provider) {
     });
 }
 
-std::string randomString64() {
+static std::string randomString64() {
     std::string str;
     srand((unsigned)time(NULL));
     char chars[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
@@ -32,7 +32,7 @@ void UserService::init() {
 
     auto onLogin = [&](std::shared_ptr<User> user, const JSON& json) {
         auto packet = LoginPacket(json);
-        auto tempsalt = tempSaltByUser[user];
+        const auto& tempsalt = tempSaltByUser[user];
 
         // replace with query logindata by username equals, join tables on id
 
@@ -41,20 +41,20 @@ void UserService::init() {
             [&, user, packet, tempsalt](SelectQueryResult qr) {
                 if (qr.size() == 0)
                     return; // TODO alert client that his credentials are bad
-                auto userData = qr[0];
-                int id = userData["id"].asInt();
+                const auto& userData = qr[0];
+                int id = userData.get("id").asInt();
 
-                dbService->queryLoginDataByUserId(id, [&, user, userData, packet, tempsalt](SelectQueryResult qr) mutable {
+                dbService->queryLoginDataByUserId(id, [&, user, userData, packet, tempsalt](const SelectQueryResult& qr) {
                     if (qr.size() == 0)
                         throw std::runtime_error("Found user matching username but missing LoginData entry in DB");
-                    auto userHash = packet.passwordHashWithBothSalts;
-                    auto expectedHash = picosha2::hash256_hex_string(tempsalt + qr[0]["hash"].asString());
+                    const auto& userHash = packet.passwordHashWithBothSalts;
+                    auto expectedHash = picosha2::hash256_hex_string(tempsalt + qr[0].get("hash").asString());
                     if (userHash != expectedHash)
                         return; // TODO alert client that his credentials are bad
 
-                    std::string ign = userData["username"].asString();
-                    int posx = userData["posx"].asInt();
-                    int posy = userData["posy"].asInt();
+                    std::string ign = userData.get("username").asString();
+                    int posx = userData.get("posx").asInt();
+                    int posy = userData.get("posy").asInt();
                     JSON data;
                     data["position"] = JSON();
                     data["position"]["x"] = std::to_string(posx);
@@ -71,7 +71,7 @@ void UserService::init() {
                         iteratableUsers.push_back(user);
                     }
                     server->send(user, "login", data);
-                    EVENT(LoginEvent, user, VTile(posx, posy)).emit();
+                    LoginEvent{ { user, VTile(posx, posy) } }.emit();
                 });
             }
         );
@@ -134,13 +134,14 @@ void UserService::init() {
 #endif // __APPLE__
 
 void UserService::logout(const std::shared_ptr<User>& user) {
-    std::lock_guard<std::mutex> lg(usersMutex);
     _ASSERT(user->isLoggedIn);
-    users[user->index].reset();
+    std::lock_guard<std::mutex> lg(usersMutex);
+    Logging::Server::log_default("locked usersMutex");
+    Logging::Server::log_default("\t" + user->ign + " logging out, " + std::to_string(iteratableUsers.size()) + " users online");
+    users[user->index] = nullptr;
     iteratableUsers.erase(std::find(iteratableUsers.begin(), iteratableUsers.end(), user));
-    Logging::Server::log_default(std::to_string(iteratableUsers.size()) + " users online");
     availableIndices.push_back(user->index);
-    Logging::Server::log_default("unlocking");
+    Logging::Server::log_default("unlocking usersMutex");
 }
 
 const std::shared_ptr<User>& UserService::getUserByIndex(int index) {

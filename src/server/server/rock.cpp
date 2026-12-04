@@ -37,12 +37,10 @@ void Rock::interact(const std::shared_ptr<User>& user, int objectState, const st
 }
 
 void Rock::prospect(const std::shared_ptr<User>& user) {
-	GoToObjectRequestEvent(GoToObjectRequestEventData{ user, this, [user, this]() {
+	GoToObjectRequestEvent({ user, this, [user, this]() {
 		interactors.push_back({ user, 1 });
-		if (!tickObserver.isSet())
-			tickObserver.set([&](const TickEvent::Data& ev) { Resource::tick(); });
 	} }).emit();
-	SubscribeToInteractionInterruptionEvent(SubscribeToInteractionInterruptionEventData{ user, [&]() {
+	SubscribeToInteractionInterruptionEvent({ user, [&]() {
 		auto it = std::find_if(interactors.begin(), interactors.end(), [&](const Interactor& i) { return i.user == user; });
 		if (it != interactors.end())
 			interactors.erase(it);
@@ -55,11 +53,11 @@ void Rock::tick(Interactor i) {
 			return;
 		if (rollPercent(30)) {
 			setState(1);
-			EVENT(ScheduleTaskEvent, randint(4, 6), [&]() { setState(0); }).emit();
+			ScheduleTaskEvent{ { randint(4, 6), [&]() { setState(0); } } }.emit();
 		}
 	}
 	else {
-		EVENT(GameMessageEvent, i.user, prospects[state]).emit();
+		GameMessageEvent{ { i.user, prospects[state] } }.emit();
 		auto it = std::find_if(interactors.begin(), interactors.end(), [&](const Interactor& j) { return i.user == j.user; });
 		if (it != interactors.end())
 			interactors.erase(it);

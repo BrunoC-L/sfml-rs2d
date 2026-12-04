@@ -5,7 +5,6 @@
 #include "units.h"
 #include "abstractServices.h"
 #include "tickScheduler.h"
-#include "tickEvent.h"
 #include "print.h"
 
 class App : private Service {
@@ -44,10 +43,16 @@ public:
             ss << "Tick Thread: " << std::this_thread::get_id() << std::endl;
             print(ss);
         }
+        unsigned currentTick = 0;
         while (running) {
             try {
-                if (tickScheduler->shouldTick() && running)
-                   EVENT(TickEvent).emit();
+                if (tickScheduler->shouldTick() && running) {
+                    std::cout << "TICK " << currentTick << "\n";
+                    currentTick += 1;
+                    playerActionService->onGameTick();
+                    resourceService->onGameTick();
+                    scheduler->onGameTick();
+                }
             }
             catch (std::exception& e) {
                 std::cout << "Tick Thread Error: " << e.what() << std::endl;

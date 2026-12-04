@@ -86,7 +86,6 @@
     <ClInclude Include="socketServer.h" />
     <ClInclude Include="subscribeToInteractionInterruption.h" />
     <ClInclude Include="taskScheduler.h" />
-    <ClInclude Include="tickEvent.h" />
     <ClInclude Include="tile.h" />
     <ClInclude Include="tree.h" />
     <ClInclude Include="user.h" />

@@ -4,15 +4,15 @@ Tile::Tile(int x, int y) : position(x, y) {
 }
 
 void Tile::onLeftClick(MouseLeftClickEvent event) {
-	EVENT(WalkClickEvent, position).emit();
+	WalkClickEvent({ position }).emit();
 }
 
 void Tile::onRightClick(MouseRightClickEvent event) {
-	EVENT(RightClickTileEvent, this).emit();
+	RightClickTileEvent({ this }).emit();
 }
 
 void Tile::onMiddleClick(MouseMiddleClickEvent event) {
-	EVENT(TeleportEvent, position).emit();
+	TeleportEvent({ position }).emit();
 }
 
 const std::vector<ObjectInteractions>& Tile::getInteractions() {

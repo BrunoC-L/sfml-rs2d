@@ -20,8 +20,8 @@ public:
 
     static std::vector<VTile> getNextTo(std::vector<VTile> tiles) {
         std::vector<VTile> adjacent = {};
-        for (auto t : tiles)
-            for (auto delta : { VTile(0, 1), VTile(-1, 0), VTile(0, -1), VTile(1, 0) })
+        for (const auto& t : tiles)
+            for (const auto& delta : { VTile(0, 1), VTile(-1, 0), VTile(0, -1), VTile(1, 0) })
                 if (std::find(tiles.begin(), tiles.end(), t + delta) == tiles.end() && std::find(adjacent.begin(), adjacent.end(), t + delta) == adjacent.end())
                     adjacent.push_back(t + delta);
         return adjacent;
@@ -33,7 +33,7 @@ public:
 
     static float distance(VTile t, std::vector<VTile> v) {
         float best = 1000;
-        for (auto target : v)
+        for (const auto& target : v)
             if (!(best = std::min(best, distance(t, target))))
                 break;
         return best;

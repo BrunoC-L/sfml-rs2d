@@ -106,5 +106,3 @@ public:
 	const Datatype data;
 	Event(Datatype data) : data(data) {}
 };
-
-#define EVENT(T, ...) T(T::Data{__VA_ARGS__})

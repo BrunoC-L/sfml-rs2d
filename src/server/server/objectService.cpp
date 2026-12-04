@@ -6,15 +6,6 @@ ObjectService::ObjectService(ServiceProvider* provider) : Service(provider) {
 		statePlayerChunk(ev);
 	});
 
-	tickObserver.set([&](const TickEvent::Data& ev) {
-		for (const auto user : userService->getAllUsers())
-			if (user)
-				updatePlayerChunk(user);
-		for (int x = 0; x < 29; ++x)
-			for (int y = 0; y < 25; ++y)
-				changes[x][y] = {};
-	});
-
 	objectCreatedObserver.set([&](const ObjectCreatedEvent::Data& ev) {
 		VTile position = ev.object->getTile()->position;
 		objects[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(ev.object);
@@ -41,22 +32,31 @@ void ObjectService::interact(const std::shared_ptr<User>& user, VTile v, int obj
 	Tile* tile = map->getTile(v);
 	if (!tile)
 		return;
-	const std::shared_ptr<Object>* object = tile->getObject(objectName);
-	if (!object || !*object)
-		return;
-	(*object)->interact(user, objectState, interaction);
+	const std::unique_ptr<Object>& object = tile->getObject(objectName);
+	object->interact(user, objectState, interaction);
 }
 
-void ObjectService::updatePlayerChunk(const std::shared_ptr<User>& user) {
-	const auto pos = playerActionService->getPlayerPosition(user);
-	VChunk centerChunk(int(pos.x / TILES_PER_CHUNK), int(pos.y) / TILES_PER_CHUNK);
+void ObjectService::onGameTick() {
+	// why the fuck is this in object service?
+	for (const auto& user : userService->getAllUsers())
+		if (user) {
+			const auto pos = playerActionService->getPlayerPosition(user);
+			VChunk centerChunk(int(pos.x / TILES_PER_CHUNK), int(pos.y) / TILES_PER_CHUNK);
 
-	for (int dx = -CHUNK_RADIUS; dx <= CHUNK_RADIUS; ++dx)
-		for (int dy = -CHUNK_RADIUS; dy <= CHUNK_RADIUS; ++dy) {
-			int dcx = centerChunk.x + dx, dcy = centerChunk.y + dy;
-			if (dcx > 0 && dcx < 29 && dcy > 0 && dcy < 25)
-				sendUpdates(user, VChunk(dcx, dcy));
+			for (int dx = -CHUNK_RADIUS; dx <= CHUNK_RADIUS; ++dx)
+				for (int dy = -CHUNK_RADIUS; dy <= CHUNK_RADIUS; ++dy) {
+					int dcx = centerChunk.x + dx, dcy = centerChunk.y + dy;
+					if (dcx > 0 && dcx < 29 && dcy > 0 && dcy < 25)
+						sendUpdates(user, VChunk(dcx, dcy));
+				}
 		}
+	for (int x = 0; x < 29; ++x)
+		for (int y = 0; y < 25; ++y)
+			changes[x][y] = {};
+	for (int x = 0; x < 29; ++x)
+		for (int y = 0; y < 25; ++y)
+			for (Object* obj : objects[x][y])
+				obj->onGameTick();
 }
 
 void ObjectService::statePlayerChunk(const PlayerChunkChangeEvent::Data& ev) {

@@ -21,11 +21,6 @@ void PlayerActionService::init() {
 
     server->on("walk", onWalk, true);
 
-    tickObserver.set([&](const TickEvent::Data& ev) {
-            onGameTick();
-        }
-    );
-
     loginObserver.set([&](const LoginEvent::Data& ev) {
         pathPositions[ev.user->index] = { {}, ev.position };
         oldPositions[ev.user->index] = ev.position;
@@ -33,8 +28,8 @@ void PlayerActionService::init() {
         interactionInterruptionCallbacks[ev.user->index] = nullptr;
         VChunk chunk(int(ev.position.x / TILES_PER_CHUNK), int(ev.position.y / TILES_PER_CHUNK));
         usersByChunk[chunk.x][chunk.y].push_back(ev.user);
-        EVENT(PlayerPositionChangeEvent, ev.user, ev.position, ev.position, VTile()).emit();
-        EVENT(PlayerChunkChangeEvent, ev.user, chunk, chunk, VChunk()).emit();
+        PlayerPositionChangeEvent{ { ev.user, ev.position, ev.position, VTile() } }.emit();
+        PlayerChunkChangeEvent{ { ev.user, chunk, chunk, VChunk() } }.emit();
     });
 
     logoutObserver.set([&](const LogoutEvent::Data& ev) {
@@ -88,7 +83,7 @@ void PlayerActionService::updatePlayerPositions() {
         if (pathPosition.path.size()) {
             userPosition = pathPosition.path[0];
             pathPosition.path.erase(pathPosition.path.begin());
-            EVENT(PlayerMoveEvent, user, userPosition ).emit();
+            PlayerMoveEvent{ { user, userPosition } }.emit();
         }
         else {
             auto& s = movementCompleteCallbacks[user->index];
@@ -102,7 +97,6 @@ void PlayerActionService::updatePlayerPositions() {
 }
 
 void PlayerActionService::onGameTick() {
-    std::cout << "TICK\n";
     updatePlayerPositions();
     sendPlayerPositions();
     sendGameTick();
@@ -158,11 +152,11 @@ void PlayerActionService::checkForTileAndChunkChanges() {
                 VTile position = pathPositions[user->index].position;
                 if (position != oldPositions[user->index]) {
                     VChunk newChunk(int(position.x / TILES_PER_CHUNK), int(position.y / TILES_PER_CHUNK));
-                    EVENT(PlayerPositionChangeEvent, user, position, oldPositions[user->index], position - oldPositions[user->index]).emit();
+                    PlayerPositionChangeEvent{ { user, position, oldPositions[user->index], position - oldPositions[user->index] } }.emit();
                     oldPositions[user->index] = position;
                     if (newChunk != oldChunk) {
                         toUpdate.push_back({ &user, {oldChunk, newChunk} });
-                        EVENT(PlayerChunkChangeEvent, user, newChunk, oldChunk, newChunk - oldChunk).emit();
+                        PlayerChunkChangeEvent{ { user, newChunk, oldChunk, newChunk - oldChunk } }.emit();
                     }
                 }
             }
