@@ -5,7 +5,6 @@
 #include "loginEvent.h"
 #include "logoutEvent.h"
 #include "constants.h"
-#include "playerMoveEvent.h"
 
 using SelectQuery = std::pair<std::string, std::function<void(SelectQueryResult)>>;
 using NonSelectQuery = std::pair<std::string, std::function<void(NonSelectQueryResult)>>;
@@ -29,14 +28,12 @@ protected:
 
 	LoginEvent::Observer loginObserver;
 	LogoutEvent::Observer logoutObserver;
-	PlayerMoveEvent::Observer playerMoveEventObserver;
-
 	void createDB();
 	void checkVersion();
 	void updateVersion(std::string version);
 	void connect(int n);
 	bool isEmpty();
-	void saveUserPosition(const User& user, VTile position);
+	virtual void saveUserPosition(const User& user, VTile position) override;
 
 	virtual void nonSelectQuery(std::string, std::function<void(NonSelectQueryResult)> = [](NonSelectQueryResult) {});
 	virtual NonSelectQueryResult syncNonSelectQuery(std::string s);

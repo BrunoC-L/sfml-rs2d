@@ -6,7 +6,6 @@
 #include "loginEvent.h"
 #include "logoutEvent.h"
 #include "constants.h"
-#include "playerMoveEvent.h"
 
 struct PathPosition {
 	std::vector<VTile> path;

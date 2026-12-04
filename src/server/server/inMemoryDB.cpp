@@ -56,3 +56,6 @@ void InMemoryDB::selectLogindataWithUsername(std::string username, std::function
     }
     f({});
 }
+
+void InMemoryDB::saveUserPosition(const User& user, VTile position) {
+}

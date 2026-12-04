@@ -38,9 +38,6 @@ void DB::init() {
 		auto id = qr[0]["id"].asInt();
 		ids[ev.user->index] = id;
 	});
-	playerMoveEventObserver.set([&](const PlayerMoveEvent::Data& ev) {
-		saveUserPosition(*ev.user, ev.position);
-	});
 }
 
 void DB::connect(int n) {

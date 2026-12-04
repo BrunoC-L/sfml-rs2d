@@ -27,6 +27,7 @@ public:
 	virtual void createPlayerWithUsername(std::string username) override;
 	virtual void insertLoginDataIdPermSaltpwHashPermSalt(std::string id, std::string permSalt, std::string hash) override;
 	virtual void selectLogindataWithUsername(std::string username, std::function<void(SelectQueryResult)> f) override;
+	virtual void saveUserPosition(const User& user, VTile position) override;
 
 protected:
     std::vector<JSON> playerTable;

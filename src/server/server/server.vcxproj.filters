@@ -221,9 +221,6 @@
     <ClInclude Include="logoutEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>
-    <ClInclude Include="playerMoveEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
     <ClInclude Include="packets.h">
       <Filter>Source Files\services\socketServer</Filter>
     </ClInclude>

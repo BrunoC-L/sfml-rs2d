@@ -3,6 +3,8 @@
 #include <functional>
 #include "json.h"
 #include "abstractService.h"
+#include "user.h"
+#include "units.h"
 
 using SelectQueryResult = std::vector<JSON>;
 using NonSelectQueryResult = std::string;
@@ -16,5 +18,6 @@ public:
 	virtual void insertLoginDataIdPermSaltpwHashPermSalt(std::string id, std::string permSalt, std::string hash) = 0;
 	virtual void selectLogindataWithUsername(std::string username, std::function<void(SelectQueryResult)> f) = 0;
 
+	virtual void saveUserPosition(const User& user, VTile position) = 0;
 	virtual void stop() = 0;
 };

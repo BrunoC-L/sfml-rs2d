@@ -75,7 +75,7 @@ void PlayerActionService::updatePlayerPositions() {
         if (pathPosition.path.size()) {
             userPosition = pathPosition.path[0];
             pathPosition.path.erase(pathPosition.path.begin());
-            PlayerMoveEvent{ { user, userPosition } }.emit();
+            dbService->saveUserPosition(*user, userPosition);
         }
         else {
             auto& s = movementCompleteCallbacks[user->index];

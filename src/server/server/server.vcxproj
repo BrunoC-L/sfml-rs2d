@@ -68,7 +68,6 @@
     <ClInclude Include="playerAction.h" />
     <ClInclude Include="playerActionService.h" />
     <ClInclude Include="playerChunkChangeEvent.h" />
-    <ClInclude Include="playerMoveEvent.h" />
     <ClInclude Include="playerPositionChangeEvent.h" />
     <ClInclude Include="playerWalkAction.h" />
     <ClInclude Include="requestEvent.h" />
