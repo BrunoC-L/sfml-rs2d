@@ -2,8 +2,6 @@
 #include "service.h"
 #include "abstractDB.h"
 #include <mutex>
-#include "loginEvent.h"
-#include "logoutEvent.h"
 #include "constants.h"
 
 using SelectQuery = std::pair<std::string, std::function<void(SelectQueryResult)>>;
@@ -26,8 +24,6 @@ protected:
 	std::string version = "1";
 	int ids[MAX_PLAYERS_ONLINE];
 
-	LoginEvent::Observer loginObserver;
-	LogoutEvent::Observer logoutObserver;
 	void createDB();
 	void checkVersion();
 	void updateVersion(std::string version);
@@ -52,5 +48,7 @@ public:
 	virtual void insertLoginDataIdPermSaltpwHashPermSalt(std::string id, std::string permSalt, std::string hash) override;
 	virtual void selectLogindataWithUsername(std::string username, std::function<void(SelectQueryResult)> f) override;
 
+	virtual void onLogin(const std::shared_ptr<User>& user) override;
+	virtual void onLogout(const std::shared_ptr<User>& user) override;
 	virtual void stop() override;
 };

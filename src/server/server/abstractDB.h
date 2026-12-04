@@ -19,5 +19,7 @@ public:
 	virtual void selectLogindataWithUsername(std::string username, std::function<void(SelectQueryResult)> f) = 0;
 
 	virtual void saveUserPosition(const User& user, VTile position) = 0;
+	virtual void onLogin(const std::shared_ptr<User>& user) = 0;
+	virtual void onLogout(const std::shared_ptr<User>& user) = 0;
 	virtual void stop() = 0;
 };

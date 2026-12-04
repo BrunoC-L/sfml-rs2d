@@ -28,6 +28,8 @@ public:
 	virtual void insertLoginDataIdPermSaltpwHashPermSalt(std::string id, std::string permSalt, std::string hash) override;
 	virtual void selectLogindataWithUsername(std::string username, std::function<void(SelectQueryResult)> f) override;
 	virtual void saveUserPosition(const User& user, VTile position) override;
+	virtual void onLogin(const std::shared_ptr<User>& user) override;
+	virtual void onLogout(const std::shared_ptr<User>& user) override;
 
 protected:
     std::vector<JSON> playerTable;

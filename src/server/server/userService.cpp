@@ -1,6 +1,5 @@
 #include "userService.h"
 #include "sha256.h"
-#include "loginEvent.h"
 #include "logger.h"
 
 UserService::UserService(ServiceProvider* provider) : Service(provider) {
@@ -66,7 +65,8 @@ void UserService::init() {
                         iteratableUsers.push_back(user);
                     }
                     server->send(user, "login", data);
-                    LoginEvent{ { user, VTile(posx, posy) } }.emit();
+                    dbService->onLogin(user);
+                    playerActionService->onLogin(user, VTile(posx, posy));
                 });
             }
         );
@@ -111,9 +111,6 @@ void UserService::init() {
     };
 
     server->on("salts request", onSaltsRequest, false);
-    logoutObserver.set([&](const LogoutEvent::Data& ev) {
-        logout(ev.user);
-    });
 
     server->on("chat", [&](std::shared_ptr<User> user, const JSON& json) {
         JSON data;
@@ -128,7 +125,7 @@ void UserService::init() {
 #define _ASSERT assert
 #endif // __APPLE__
 
-void UserService::logout(const std::shared_ptr<User>& user) {
+void UserService::onLogout(const std::shared_ptr<User>& user) {
     _ASSERT(user->isLoggedIn);
     std::lock_guard<std::mutex> lg(usersMutex);
     Logging::Server::log_default("locked usersMutex");

@@ -59,3 +59,9 @@ void InMemoryDB::selectLogindataWithUsername(std::string username, std::function
 
 void InMemoryDB::saveUserPosition(const User& user, VTile position) {
 }
+
+void InMemoryDB::onLogin(const std::shared_ptr<User>& user) {
+}
+
+void InMemoryDB::onLogout(const std::shared_ptr<User>& user) {
+}

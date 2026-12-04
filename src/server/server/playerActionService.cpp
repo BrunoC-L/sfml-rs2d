@@ -2,7 +2,6 @@
 #include "pathfinder.h"
 #include "costLogger.h"
 #include "session.h"
-#include "playerPositionChangeEvent.h"
 #include "logger.h"
 
 PlayerActionService::PlayerActionService(ServiceProvider* provider) : Service(provider) {
@@ -19,27 +18,6 @@ void PlayerActionService::init() {
     };
 
     server->on("walk", onWalk, true);
-
-    loginObserver.set([&](const LoginEvent::Data& ev) {
-        pathPositions[ev.user->index] = { {}, ev.position };
-        oldPositions[ev.user->index] = ev.position;
-        movementCompleteCallbacks[ev.user->index] = nullptr;
-        interactionInterruptionCallbacks[ev.user->index] = nullptr;
-        VChunk chunk(int(ev.position.x / TILES_PER_CHUNK), int(ev.position.y / TILES_PER_CHUNK));
-        usersByChunk[chunk.x][chunk.y].push_back(ev.user);
-        PlayerPositionChangeEvent{ { ev.user, ev.position, ev.position, VTile() } }.emit();
-        resourceService->notifyPlayerChunkChange(ev.user, chunk);
-    });
-
-    logoutObserver.set([&](const LogoutEvent::Data& ev) {
-        VTile position = pathPositions[ev.user->index].position;
-        VChunk vchunk(int(position.x / TILES_PER_CHUNK), int(position.y / TILES_PER_CHUNK));
-        auto& chunk = usersByChunk[vchunk.x][vchunk.y];
-        Logging::Server::log_default(std::string("N playersinchunk = ") + std::to_string(chunk.size()));
-        auto it = std::find(chunk.begin(), chunk.end(), ev.user);
-        if (it != chunk.end()) // should only happen if the socket disconnects while we handle his login request
-            chunk.erase(it);
-    });
 
 }
 
@@ -143,7 +121,6 @@ void PlayerActionService::checkForTileAndChunkChanges() {
                 VTile position = pathPositions[user->index].position;
                 if (position != oldPositions[user->index]) {
                     VChunk newChunk(int(position.x / TILES_PER_CHUNK), int(position.y / TILES_PER_CHUNK));
-                    PlayerPositionChangeEvent{ { user, position, oldPositions[user->index], position - oldPositions[user->index] } }.emit();
                     oldPositions[user->index] = position;
                     if (newChunk != oldChunk) {
                         toUpdate.push_back({ &user, {oldChunk, newChunk} });
@@ -170,4 +147,24 @@ void PlayerActionService::goToObject(std::shared_ptr<User> user, Object* object,
 
 void PlayerActionService::subscribeToInteractionInterruption(const std::shared_ptr<User>& user, std::function<void()> callback) {
     interactionInterruptionCallbacks[user->index] = callback;
+}
+
+void PlayerActionService::onLogin(const std::shared_ptr<User>& user, VTile position) {
+    pathPositions[user->index] = { {}, position };
+    oldPositions[user->index] = position;
+    movementCompleteCallbacks[user->index] = nullptr;
+    interactionInterruptionCallbacks[user->index] = nullptr;
+    VChunk chunk(int(position.x / TILES_PER_CHUNK), int(position.y / TILES_PER_CHUNK));
+    usersByChunk[chunk.x][chunk.y].push_back(user);
+    resourceService->notifyPlayerChunkChange(user, chunk);
+}
+
+void PlayerActionService::onLogout(const std::shared_ptr<User>& user) {
+    VTile position = pathPositions[user->index].position;
+    VChunk vchunk(int(position.x / TILES_PER_CHUNK), int(position.y / TILES_PER_CHUNK));
+    auto& chunk = usersByChunk[vchunk.x][vchunk.y];
+    Logging::Server::log_default(std::string("N playersinchunk = ") + std::to_string(chunk.size()));
+    auto it = std::find(chunk.begin(), chunk.end(), user);
+    if (it != chunk.end())
+        chunk.erase(it);
 }

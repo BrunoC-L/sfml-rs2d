@@ -29,15 +29,6 @@ void DB::init() {
 		checkVersion();
 	std::cout << "Database is up to date\n";
 	connect(nThreads - 1);
-	logoutObserver.set([&](const LogoutEvent::Data& ev) {
-		ids[ev.user->index] = -1;
-	});
-	loginObserver.set([&](const LoginEvent::Data& ev) {
-		auto qr = syncSelectQuery("select id from player where username = '" + ev.user->ign + "'");
-		_ASSERT(qr.size() == 1);
-		auto id = qr[0]["id"].asInt();
-		ids[ev.user->index] = id;
-	});
 }
 
 void DB::connect(int n) {
@@ -211,4 +202,15 @@ void DB::saveUserPosition(const User& user, VTile position) {
 		std::to_string(position.y) +
 		" where id = '" + std::to_string(ids[user.index]) + "'\n";
 	nonSelectQuery(q);
+}
+
+void DB::onLogin(const std::shared_ptr<User>& user) {
+	auto qr = syncSelectQuery("select id from player where username = '" + user->ign + "'");
+	_ASSERT(qr.size() == 1);
+	auto id = qr[0]["id"].asInt();
+	ids[user->index] = id;
+}
+
+void DB::onLogout(const std::shared_ptr<User>& user) {
+	ids[user->index] = -1;
 }

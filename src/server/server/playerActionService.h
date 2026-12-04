@@ -3,8 +3,6 @@
 #include "abstractPlayerActionService.h"
 #include <vector>
 #include "units.h"
-#include "loginEvent.h"
-#include "logoutEvent.h"
 #include "constants.h"
 
 struct PathPosition {
@@ -20,8 +18,6 @@ class PlayerActionService : public AbstractPlayerActionService, public Service {
 	std::vector<std::pair<std::shared_ptr<User>, VTile>> positions[29][25];
 	std::vector<std::vector<std::vector<std::shared_ptr<User>>>> usersByChunk;
 
-	LoginEvent::Observer loginObserver;
-	LogoutEvent::Observer logoutObserver;
 	void updatePlayerPositions();
 	void sendPlayerPositions();
 	void sendGameTick();
@@ -35,4 +31,6 @@ public:
 	virtual void onGameTick() override;
 	virtual void goToObject(std::shared_ptr<User> user, Object* object, std::function<void()> callback) override;
 	virtual void subscribeToInteractionInterruption(const std::shared_ptr<User>& user, std::function<void()> callback) override;
+	virtual void onLogin(const std::shared_ptr<User>& user, VTile position) override;
+	virtual void onLogout(const std::shared_ptr<User>& user) override;
 };

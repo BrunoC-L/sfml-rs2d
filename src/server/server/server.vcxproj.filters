@@ -215,12 +215,6 @@
     <ClInclude Include="resource.h">
       <Filter>Source Files\objects\resources</Filter>
     </ClInclude>
-    <ClInclude Include="loginEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
-    <ClInclude Include="logoutEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
     <ClInclude Include="packets.h">
       <Filter>Source Files\services\socketServer</Filter>
     </ClInclude>
@@ -237,9 +231,6 @@
       <Filter>Source Files\services\base</Filter>
     </ClInclude>
     <ClInclude Include="requestEvent.h">
-      <Filter>Source Files\events</Filter>
-    </ClInclude>
-    <ClInclude Include="playerPositionChangeEvent.h">
       <Filter>Source Files\events</Filter>
     </ClInclude>
     <ClInclude Include="abstractObjectService.h">

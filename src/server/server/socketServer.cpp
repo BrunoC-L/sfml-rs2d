@@ -1,5 +1,4 @@
 #include "socketServer.h"
-#include "logoutEvent.h"
 #include "logger.h"
 
 SocketServerService::SocketServerService(ServiceProvider* provider, unsigned port) : Service(provider) {
@@ -10,8 +9,11 @@ SocketServerService::SocketServerService(ServiceProvider* provider, unsigned por
 
     auto onDisconnect = [&](std::shared_ptr<Socket> socket) {
         std::shared_ptr<User> user = socketToUser[socket];
-        if (user->isLoggedIn)
-            LogoutEvent{ { user } }.emit();
+        if (user->isLoggedIn) {
+            userService->onLogout(user);
+            playerActionService->onLogout(user);
+            dbService->onLogout(user);
+        }
         socketToUser.erase(socket);
         userToSocket.erase(user);
         Logging::Server::log_default(std::to_string((long long)socket.get()) + " disconnected\n");
