@@ -39,11 +39,11 @@ void Rock::prospect(const std::shared_ptr<User>& user) {
 	playerActionService->goToObject(user, this, [user, this]() {
 		interactors.push_back({ user, 1 });
 	});
-	SubscribeToInteractionInterruptionEvent({ user, [&]() {
+	playerActionService->subscribeToInteractionInterruption(user, [&]() {
 		auto it = std::find_if(interactors.begin(), interactors.end(), [&](const Interactor& i) { return i.user == user; });
 		if (it != interactors.end())
 			interactors.erase(it);
-	} }).emit();
+	});
 }
 
 void Rock::tick(Interactor i) {

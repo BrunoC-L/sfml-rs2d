@@ -7,7 +7,6 @@
 #include "logoutEvent.h"
 #include "constants.h"
 #include "playerMoveEvent.h"
-#include "subscribeToInteractionInterruption.h"
 
 struct PathPosition {
 	std::vector<VTile> path;
@@ -24,8 +23,6 @@ class PlayerActionService : public AbstractPlayerActionService, public Service {
 
 	LoginEvent::Observer loginObserver;
 	LogoutEvent::Observer logoutObserver;
-	SubscribeToInteractionInterruptionEvent::Observer interruptionSubscriptionObserver;
-
 	void updatePlayerPositions();
 	void sendPlayerPositions();
 	void sendGameTick();
@@ -38,4 +35,5 @@ public:
 	virtual VTile getPlayerPosition(const std::shared_ptr<User>& user) override;
 	virtual void onGameTick() override;
 	virtual void goToObject(std::shared_ptr<User> user, Object* object, std::function<void()> callback) override;
+	virtual void subscribeToInteractionInterruption(const std::shared_ptr<User>& user, std::function<void()> callback) override;
 };

@@ -42,9 +42,6 @@ void PlayerActionService::init() {
             chunk.erase(it);
     });
 
-    interruptionSubscriptionObserver.set([&](const SubscribeToInteractionInterruptionEvent::Data& ev) {
-        interactionInterruptionCallbacks[ev.user->index] = ev.callback;
-    });
 }
 
 VTile PlayerActionService::getPlayerPosition(const std::shared_ptr<User>& user) {
@@ -170,4 +167,8 @@ void PlayerActionService::checkForTileAndChunkChanges() {
 void PlayerActionService::goToObject(std::shared_ptr<User> user, Object* object, std::function<void()> callback) {
     walk(user, object->getInteractibleTiles());
     movementCompleteCallbacks[user->index] = callback;
+}
+
+void PlayerActionService::subscribeToInteractionInterruption(const std::shared_ptr<User>& user, std::function<void()> callback) {
+    interactionInterruptionCallbacks[user->index] = callback;
 }

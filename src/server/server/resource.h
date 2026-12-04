@@ -1,6 +1,5 @@
 #pragma once
 #include "object.h"
-#include "subscribeToInteractionInterruption.h"
 #include "abstractPlayerActionService.h"
 #include "tile.h"
 #include "movingPredicate.h"

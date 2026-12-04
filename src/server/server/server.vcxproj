@@ -79,7 +79,6 @@
     <ClInclude Include="SFMLSocketServer.h" />
     <ClInclude Include="socket.h" />
     <ClInclude Include="socketServer.h" />
-    <ClInclude Include="subscribeToInteractionInterruption.h" />
     <ClInclude Include="taskScheduler.h" />
     <ClInclude Include="tile.h" />
     <ClInclude Include="tree.h" />
