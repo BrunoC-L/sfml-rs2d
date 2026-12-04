@@ -9,8 +9,8 @@ class ObjectService : public AbstractObjectService, public Service {
 	virtual void statePlayerChunk(const PlayerChunkChangeEvent::Data& ev);
 	virtual void sendUpdates(const std::shared_ptr<User>& user, VChunk chunk);
 	virtual void sendChunkState(const std::shared_ptr<User>& user, VChunk chunk);
-	std::vector<Object*> objects[29][25];
-	std::vector<Object*> changes[29][25];
+	std::vector<Object*> objects_by_chunk[29][25];
+	std::vector<Object*> changes_by_chunk[29][25];
 
 	PlayerChunkChangeEvent::Observer positionChangeObserver;
 	LoginEvent::Observer loginObserver;

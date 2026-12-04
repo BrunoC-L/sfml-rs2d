@@ -43,10 +43,10 @@ void ObjectService::onGameTick() {
 		}
 	for (int x = 0; x < 29; ++x)
 		for (int y = 0; y < 25; ++y)
-			changes[x][y] = {};
+			changes_by_chunk[x][y] = {};
 	for (int x = 0; x < 29; ++x)
 		for (int y = 0; y < 25; ++y)
-			for (Object* obj : objects[x][y])
+			for (Object* obj : objects_by_chunk[x][y])
 				obj->onGameTick();
 }
 
@@ -65,7 +65,7 @@ void ObjectService::sendUpdates(const std::shared_ptr<User>& user, VChunk chunk)
 	data["cy"] = std::to_string(chunk.y);
 	data["cz"] = std::to_string(chunk.z);
 	data["objects"] = "[]";
-	for (Object* obj : changes[int(chunk.x)][int(chunk.y)])
+	for (Object* obj : changes_by_chunk[int(chunk.x)][int(chunk.y)])
 		data["objects"].push(obj->asJSON());
 	server->send(user, "objectUpdates", data);
 }
@@ -76,17 +76,17 @@ void ObjectService::sendChunkState(const std::shared_ptr<User>& user, VChunk chu
 	data["cy"] = std::to_string(chunk.y);
 	data["cz"] = std::to_string(chunk.z);
 	data["objects"] = "[]";
-	for (Object* obj : objects[int(chunk.x)][int(chunk.y)])
+	for (Object* obj : objects_by_chunk[int(chunk.x)][int(chunk.y)])
 		data["objects"].push(obj->asJSON());
 	server->send(user, "objectStates", data);
 }
 
 void ObjectService::registerObject(Object* object) {
 	VTile position = object->getTile()->position;
-	objects[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
+	objects_by_chunk[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
 }
 
 void ObjectService::notifyObjectChanged(Object* object) {
 	VTile position = object->getTile()->position;
-	changes[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
+	changes_by_chunk[int(position.x / TILES_PER_CHUNK)][int(position.y / TILES_PER_CHUNK)].push_back(object);
 }
