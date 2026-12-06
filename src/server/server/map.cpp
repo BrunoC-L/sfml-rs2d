@@ -15,7 +15,7 @@ void Map::load() {
 	for (int i = 0; i < 29; ++i) {
 		std::cout << "\rLoading Map " << i << "/29 \b";
 		for (int j = 0; j < 25; ++j) {
-			chunks[25 * i + j] = std::make_shared<Chunk>(VChunk(i, j), objectFactory, userService, playerActionService, resourceService, scheduler);
+			chunks[25 * i + j] = std::make_shared<Chunk>(VChunk(i, j), objectFactory);
 		}
 	}
 	std::cout << "\r                         \r";

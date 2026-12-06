@@ -22,7 +22,7 @@ protected:
 	AbstractObjectService* objectService;
 	virtual void updateRepresentation();
 public:
-	Object(std::string fileName, Tile* tile, AbstractObjectService* objectService);
+	Object(std::string fileName, Tile* tile);
 	/*unsigned getId();
 	void setId(unsigned id);*/
 	int getState();

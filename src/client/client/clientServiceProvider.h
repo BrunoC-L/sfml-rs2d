@@ -5,6 +5,7 @@
 class ClientServiceProvider : public ServiceProvider {
 	AbstractService* services[SERVICES::SERVICES_SIZE] = {};
 public:
+	ClientServiceProvider() { instance = this; }
 	virtual void set(int serviceIndex, AbstractService* service) override {
 		services[serviceIndex] = service;
 	}

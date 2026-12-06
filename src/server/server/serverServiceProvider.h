@@ -3,8 +3,9 @@
 #include "service.h"
 
 class ServerServiceProvider : public ServiceProvider {
-	AbstractService* services[SERVICES::SERVICES_SIZE];
+	AbstractService* services[SERVICES::SERVICES_SIZE] = {};
 public:
+	ServerServiceProvider() { instance = this; }
 	virtual void set(int serviceIndex, AbstractService* service) override {
 		services[serviceIndex] = service;
 	}

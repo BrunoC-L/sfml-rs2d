@@ -1,4 +1,5 @@
 #include "tree.h"
+#include "abstractTaskScheduler.h"
 
 void Tree::build() {
 	states.reserve(2);

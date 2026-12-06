@@ -1,6 +1,15 @@
 #include "resource.h"
+#include "serviceProvider.h"
+#include "services.h"
+#include "abstractUserService.h"
+#include "abstractPlayerActionService.h"
+#include "abstractTaskScheduler.h"
 
-Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService, AbstractTaskScheduler* scheduler) : Object(fileName, tile, objectService), json(json), userService(userService), playerActionService(playerActionService), scheduler(scheduler) { }
+Resource::Resource(std::string&& fileName, JSON&& json, Tile* tile) : Object(fileName, tile), json(json) {
+	userService = (AbstractUserService*)ServiceProvider::instance->get(USER);
+	playerActionService = (AbstractPlayerActionService*)ServiceProvider::instance->get(PLAYERACTION);
+	scheduler = (AbstractTaskScheduler*)ServiceProvider::instance->get(SCHEDULER);
+}
 
 void Resource::collect(const std::shared_ptr<User>& user) {
 	if (state != 0)

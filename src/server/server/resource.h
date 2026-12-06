@@ -1,12 +1,13 @@
 #pragma once
 #include "object.h"
-#include "abstractPlayerActionService.h"
 #include "tile.h"
 #include "movingPredicate.h"
 #include "random.h"
 #include "json.h"
-#include "abstractUserService.h"
-#include "abstractTaskScheduler.h"
+
+class AbstractUserService;
+class AbstractPlayerActionService;
+class AbstractTaskScheduler;
 
 struct ObjectState {
 	std::string name;
@@ -39,7 +40,7 @@ protected:
 	JSON json;
 	virtual void updateRepresentation() override;
 public:
-	Resource(std::string&& fileName, JSON&& json, Tile* tile, AbstractUserService* userService, AbstractPlayerActionService* playerActionService, AbstractObjectService* objectService, AbstractTaskScheduler* scheduler);
+	Resource(std::string&& fileName, JSON&& json, Tile* tile);
 	virtual const std::vector<VTile>& getInteractibleTiles() override;
 	virtual VTile size() override;
 	virtual const std::vector<std::string>& getInteractions() override;

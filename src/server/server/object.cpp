@@ -1,8 +1,11 @@
 #include "object.h"
 #include "tile.h"
 #include "abstractObjectService.h"
+#include "serviceProvider.h"
+#include "services.h"
 
-Object::Object(std::string fileName, Tile* tile, AbstractObjectService* objectService) : fileName(fileName), tile(tile), id(-1), state(0), objectService(objectService) {
+Object::Object(std::string fileName, Tile* tile) : fileName(fileName), tile(tile), id(-1), state(0) {
+	objectService = (AbstractObjectService*)ServiceProvider::instance->get(OBJECTS);
 	upToDate = false;
 	objectService->registerObject(this);
 }

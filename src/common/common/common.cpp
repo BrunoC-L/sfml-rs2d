@@ -3,8 +3,6 @@
 
 #include "pch.h"
 #include "framework.h"
+#include "serviceProvider.h"
 
-// TODO: This is an example of a library function
-void fncommon() {
-
-}
+ServiceProvider* ServiceProvider::instance = nullptr;

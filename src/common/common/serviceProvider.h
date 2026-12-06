@@ -5,6 +5,7 @@
 
 class ServiceProvider {
 public:
+	static ServiceProvider* instance;
 	virtual void set(int serviceIndex, AbstractService* service) = 0;
 	virtual AbstractService* get(int serviceIndex) = 0;
 };

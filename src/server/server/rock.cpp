@@ -1,4 +1,7 @@
 #include "rock.h"
+#include "abstractPlayerActionService.h"
+#include "abstractUserService.h"
+#include "abstractTaskScheduler.h"
 
 void Rock::build() {
 	states.reserve(2);
