@@ -20,5 +20,5 @@ public:
 	const VTile position;
 	bool walkable;
 	void addObject(std::unique_ptr<Object> object);
-	const std::unique_ptr<Object>& getObject(const std::string& name);
+	Object* getObject(const std::string& name);
 };

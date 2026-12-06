@@ -39,9 +39,9 @@ void Tile::addObject(std::unique_ptr<Object> object) {
 	//objects.back()->setId(objects.size() - 1);
 }
 
-const std::unique_ptr<Object>& Tile::getObject(const std::string& name) {
-	for (int index = 0; index < objects.size(); ++index)
-		if (objects[index]->getName() == name)
-			return objects[index];
-	throw std::runtime_error("Object not found");
+Object* Tile::getObject(const std::string& name) {
+	for (auto& obj : objects)
+		if (obj->getName() == name)
+			return obj.get();
+	return nullptr;
 }

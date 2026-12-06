@@ -19,7 +19,9 @@ void ObjectService::interact(const std::shared_ptr<User>& user, VTile v, int obj
 	Tile* tile = map->getTile(v);
 	if (!tile)
 		return;
-	const std::unique_ptr<Object>& object = tile->getObject(objectName);
+	Object* object = tile->getObject(objectName);
+	if (!object)
+		return;
 	object->interact(user, objectState, interaction);
 }
 
