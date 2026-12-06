@@ -132,12 +132,6 @@
     <ClCompile Include="resource.cpp">
       <Filter>Source Files\objects\resources</Filter>
     </ClCompile>
-    <ClCompile Include="tree.cpp">
-      <Filter>Source Files\objects\resources</Filter>
-    </ClCompile>
-    <ClCompile Include="rock.cpp">
-      <Filter>Source Files\objects\resources</Filter>
-    </ClCompile>
     <ClCompile Include="inMemoryDB.cpp">
       <Filter>Source Files\services\db</Filter>
     </ClCompile>
@@ -235,12 +229,6 @@
     </ClInclude>
     <ClInclude Include="objectService.h">
       <Filter>Source Files\services\objects</Filter>
-    </ClInclude>
-    <ClInclude Include="tree.h">
-      <Filter>Source Files\objects\resources</Filter>
-    </ClInclude>
-    <ClInclude Include="rock.h">
-      <Filter>Source Files\objects\resources</Filter>
     </ClInclude>
     <ClInclude Include="websocketppserver.h">
       <Filter>Source Files\services\socketServer</Filter>

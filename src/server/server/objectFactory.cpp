@@ -3,8 +3,6 @@
 #include "char_array_crc32.h"
 #include "string_crc32.h"
 #include "resource.h"
-#include "tree.h"
-#include "rock.h"
 #include "onExit.h"
 
 #define entry(EnumName, fileNameInListFolder) EnumName = char_array_crc32(fileNameInListFolder),

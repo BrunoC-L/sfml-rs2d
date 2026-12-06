@@ -31,12 +31,10 @@
     <ClCompile Include="playerWalkAction.cpp" />
     <ClCompile Include="resource.cpp" />
     <ClCompile Include="objectService.cpp" />
-    <ClCompile Include="rock.cpp" />
     <ClCompile Include="service.h" />
     <ClCompile Include="socketServer.cpp" />
     <ClCompile Include="taskScheduler.cpp" />
     <ClCompile Include="tile.cpp" />
-    <ClCompile Include="tree.cpp" />
     <ClCompile Include="user.cpp" />
     <ClCompile Include="userService.cpp" />
   </ItemGroup>
@@ -54,7 +52,6 @@
     <ClInclude Include="costLogger.h" />
     <ClInclude Include="db.h" />
     <ClInclude Include="inMemoryDB.h" />
-    <ClInclude Include="rock.h" />
     <ClInclude Include="JSONSFMLSocketServer.h" />
     <ClInclude Include="map.h" />
     <ClInclude Include="movingPredicate.h" />
@@ -75,7 +72,6 @@
     <ClInclude Include="socketServer.h" />
     <ClInclude Include="taskScheduler.h" />
     <ClInclude Include="tile.h" />
-    <ClInclude Include="tree.h" />
     <ClInclude Include="user.h" />
     <ClInclude Include="userService.h" />
     <ClInclude Include="websocketppserver.h" />

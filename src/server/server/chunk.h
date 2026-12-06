@@ -1,10 +1,10 @@
 #pragma once
-#include "tile.h"
-#include "units.h"
-#include "splitString.h"
 #include <unordered_map>
 #include <fstream>
 #include <memory>
+#include "tile.h"
+#include "units.h"
+#include "splitString.h"
 #include "objectFactory.h"
 #include "constants.h"
 
